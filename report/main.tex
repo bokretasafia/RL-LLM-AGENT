@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{authblk}
+\usepackage[numbers,sort&compress]{natbib}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\title{\textbf{Learning Dialogue Policies for Customer Support:\\
+A Proximal Policy Optimization Approach with Large Language Model Grounding}}
+
+\author[1]{Safia Bokreta}
+\author[1]{Nesrine Bouzid}
+\author[1]{Besmala Djebari}
+\author[1]{Chahinez Khaled}
+\author[1]{Safia Tifour}
+\affil[1]{National School of Artificial Intelligence (ENSIA), Spring 2026 --- Reinforcement Learning Course}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Customer support chatbots must decide \emph{when} to greet, gather information, apologize, resolve, or escalate---not only \emph{what} to say.
+We formulate this as a finite-horizon Markov decision process over nine dialogue acts and train a Proximal Policy Optimization (PPO) agent on a corpus of 690 scripted customer-support scenarios spanning eleven issue types and four sentiment levels.
+The learned policy is coupled with Mistral-7B (via Ollama) for natural-language generation and compared against a pure LLM baseline and a hand-crafted rule-based policy.
+On a held-out test suite of 20 challenging scenarios, the RL+Mistral hybrid achieves 85\% task success with full slot completion, outperforming the rule-based system (75\%) while remaining far more procedurally correct than Mistral-only control (100\% nominal success but only 15\% slot completion and 95\% timeout rate).
+Qualitative evaluation with a Gemini-based judge shows comparable conversational quality across agents (composite scores 4.16--4.22 out of 5), indicating that reinforcement learning improves \emph{process} correctness without sacrificing perceived helpfulness.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Automated customer support systems increasingly rely on large language models (LLMs) to produce fluent responses.
+However, fluent text alone does not guarantee policy-compliant behavior: agents may resolve cases prematurely, fail to collect mandatory fields, or mishandle high-risk intents such as fraud reports.
+Reinforcement learning (RL) offers a principled framework for optimizing sequential decision-making under delayed rewards, which aligns naturally with multi-turn support dialogues.
+
+This project addresses the following research question: \textbf{Can a PPO-trained dialogue policy improve procedural correctness and robustness on difficult support scenarios, when natural language is delegated to an LLM?}
+We contribute (i) a reproducible simulated support environment with structured rewards and action masking, (ii) a hybrid \emph{RL policy + LLM voice} architecture, and (iii) a three-way empirical comparison on quantitative task metrics and qualitative human-proxy judgments.
+
+\section{Problem Statement}
+\label{sec:problem}
+
+\subsection{Task definition}
+Each support episode is a multi-turn interaction between an \emph{agent} and a \emph{customer}.
+The agent selects one of nine high-level dialogue acts at every turn:
+\texttt{greet}, \texttt{ask\_info}, \texttt{confirm\_details}, \texttt{provide\_info}, \texttt{tool\_query}, \texttt{resolve}, \texttt{escalate}, \texttt{apologize}, and \texttt{end\_chat}.
+The customer is simulated from curated JSON scenarios that specify opening utterances, slot-filling dynamics, sentiment transitions, and terminal conditions.
+
+The agent must:
+\begin{enumerate}[noitemsep]
+    \item collect all \emph{required slots} for the detected issue type (e.g., order ID and carrier for delivery issues);
+    \item respect escalation policies (fraud must be escalated, never resolved directly);
+    \item de-escalate angry customers through apologies when appropriate;
+    \item terminate with a sentiment improvement when possible.
+\end{enumerate}
+
+\subsection{Markov decision process formulation}
+We model each episode as a tuple $(\mathcal{S}, \mathcal{A}, P, R, \gamma, H)$ with horizon $H{=}8$ turns.
+
+\paragraph{State space $\mathcal{S}$.}
+States are encoded into a fixed 110-dimensional vector combining:
+\begin{itemize}[noitemsep]
+    \item a 64-dimensional TF-IDF projection of recent utterances;
+    \item one-hot issue type (11 categories) and sentiment (5 levels);
+    \item structural features (slot fill ratio, normalized turn index, anger flag, completion flag, apology/tool counts);
+    \item one-hot last action and repeat-penalty feature;
+    \item per-slot presence flags and slot-name TF-IDF signals;
+    \item a 4-dimensional scenario fingerprint hash.
+\end{itemize}
+
+\paragraph{Action space $\mathcal{A}$.}
+Nine discrete dialogue acts; invalid acts are masked dynamically (e.g., \texttt{resolve} blocked until slots are filled or apology requirements satisfied).
+
+\paragraph{Reward function $R$.}
+Rewards combine dense shaping terms with sparse terminal outcomes:
+per-step cost ($-0.1$), loop penalties for repeated actions, slot-progress bonuses, sentiment-delta shaping, large penalties for premature \texttt{resolve}/\texttt{escalate}, and bonuses for efficient successful termination.
+Issue-specific rules encode domain knowledge (e.g., $+3$ for correct fraud escalation, $-5$ for resolving fraud).
+
+\paragraph{Objective.}
+Maximize expected discounted return $\mathbb{E}[\sum_{t=0}^{H} \gamma^t r_t]$ with $\gamma{=}0.95$, while generalizing to held-out scenarios unseen during training.
+
+\subsection{Dataset}
+We merged six scenario sources into \textbf{690 unique episodes} covering eleven issue types.
+Figure~\ref{fig:dataset} summarizes the class distribution; sentiment is skewed toward frustration and anger in damage, fraud, and billing categories.
+Training uses an 80/20 stratified split per issue type; evaluation uses twenty separately authored test cases (\texttt{TC\_01}--\texttt{TC\_20}) with explicit difficulty labels.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\linewidth]{figures/fig_dataset_distribution.pdf}
+    \caption{Distribution of the 690 training scenarios across issue types.}
+    \label{fig:dataset}
+\end{figure}
+
+\section{Methods and Algorithms}
+\label{sec:methods}
+
+\subsection{System architecture}
+Figure~\ref{fig:arch} illustrates the hybrid pipeline.
+The PPO policy selects a dialogue act; Mistral-7B then verbalizes that act in context.
+This separation prevents the LLM from bypassing procedural constraints while preserving natural phrasing.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_architecture.pdf}
+    \caption{RL+Mistral architecture: learned policy over dialogue acts with LLM-based surface realization.}
+    \label{fig:arch}
+\end{figure}
+
+\subsection{Proximal Policy Optimization}
+We employ PPO \citep{schulman2017ppo} with a shared actor--critic network:
+two 256-unit layers with layer normalization, dropout, and orthogonal initialization.
+Generalized Advantage Estimation (GAE) \citep{schulman2016gae} with $\lambda{=}0.95$ reduces variance in policy gradients.
+
+\paragraph{Hyperparameters.}
+Learning rate $3\times10^{-4}$ with cosine decay to $5\times10^{-5}$ after episode 1500;
+clip parameter $\epsilon{=}0.2$; entropy coefficient annealed from 0.05 to 0.01;
+value loss coefficient 0.5 with Huber loss; gradient clipping at 0.5;
+4 epochs per rollout batch of size 64; 5000 training episodes.
+
+\paragraph{Training enhancements.}
+\begin{itemize}[noitemsep]
+    \item \textbf{Curriculum learning:} first 700 episodes sample neutral/frustrated scenarios only;
+    \item \textbf{Action masking:} sentiment-gated \texttt{resolve}, fraud/delivery escalation rules, repeat caps;
+    \item \textbf{Exploration guard:} rare actions ($<1\%$ usage) receive a 3\% resampling boost;
+    \item \textbf{Efficiency bonus:} extra reward for resolving within half the horizon with full slots.
+\end{itemize}
+
+\subsection{Baseline agents}
+We compare three systems on identical test scenarios:
+\begin{enumerate}[noitemsep]
+    \item \textbf{Mistral-Only:} the LLM jointly chooses the act and response from conversation history;
+    \item \textbf{Rule-Based + Mistral:} a deterministic finite-state policy selects the act; Mistral refines templates;
+    \item \textbf{RL + Mistral:} the trained PPO policy selects the act; Mistral refines templates (same prompt as rule-based).
+\end{enumerate}
+All agents share the same simulated customer, action mask logic, and Mistral-7B backend (Ollama, local inference).
+
+\subsection{Evaluation protocol}
+\paragraph{Quantitative metrics.}
+Success rate, average episodic reward, dialogue length, slot-completion rate, escalation/resolution rates, max-turn timeout rate, per-issue and per-difficulty breakdowns, and action distributions.
+
+\paragraph{Qualitative metrics.}
+A Gemini-based judge scores each full transcript on five dimensions (naturalness, empathy, task helpfulness, coherence, policy compliance) using a 1--5 rubric, following LLM-as-a-judge methodology \citep{zheng2023mtbench}.
+
+\section{Results and Analysis}
+\label{sec:results}
+
+\subsection{PPO policy training (simulated environment)}
+\label{sec:ppo-training}
+
+Before integrating Mistral-7B, we trained the PPO policy for 5000 episodes on 690 scenarios (552 train / 138 stratified holdout).
+Table~\ref{tab:ppo-eval} summarises the v3 training run documented in our training log.
+Holdout success (89.9\%) meets or exceeds train success (88.0\%), with comparable mean reward ($+4.31$ vs.\ $+4.25$), indicating generalisation rather than memorisation.
+Best moving-average reward during training reached $+4.25$; episode length stabilised at 3.7 turns on average.
+Figure~\ref{fig:training-curves} shows the full 5000-episode learning trajectory: average reward rises smoothly after curriculum phase (episodes 1--700), success rate converges above 80\%, and PPO loss remains stable without the late-training collapse observed in an earlier v2 run.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/training_curves.png}
+    \caption{PPO v3 training dashboard over 5000 episodes: rolling average reward, train/holdout success rate, episode length with PPO loss, and final action distribution.}
+    \label{fig:training-curves}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{PPO v3 evaluation on the simulated support environment ($n{=}200$ episodes per split).}
+    \label{tab:ppo-eval}
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Split} & \textbf{Success (\%)} & \textbf{Avg.\ reward} & \textbf{Std} & \textbf{Avg.\ turns} \\
+        \midrule
+        Train (552 scenarios) & 88.0 & +4.253 & 1.189 & 3.69 \\
+        Holdout (138 scenarios) & \textbf{89.9} & +4.309 & 1.171 & 3.75 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_ppo_train_holdout.pdf}
+    \caption{PPO policy: train vs.\ holdout success and mean reward.}
+    \label{fig:ppo-holdout}
+\end{figure}
+
+Per-issue holdout performance is strongest on fraud, account, and inquiry types (100\%), and weakest on delivery (62\%) and refund (60\%)---consistent with harder sentiment arcs in those classes.
+Figure~\ref{fig:ppo-issue} shows the full breakdown; delivery and refund scenarios remain targets for data auditing and reward refinement.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\linewidth]{figures/fig_ppo_success_by_issue.pdf}
+    \caption{PPO success rate by issue type on train vs.\ holdout splits.}
+    \label{fig:ppo-issue}
+\end{figure}
+
+The learned action distribution (Figure~\ref{fig:ppo-actions}) is interpretable: \texttt{ask\_info} (29.5\%), \texttt{resolve} (22.9\%), \texttt{confirm\_details} (20.0\%), and \texttt{apologize} (18.7\%) dominate, while \texttt{escalate} (4.1\%) appears for fraud and angry delivery cases.
+Rare actions (\texttt{tool\_query}, \texttt{greet}) are preserved via exploration injection.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\linewidth]{figures/fig_ppo_action_dist.pdf}
+    \caption{Action usage during 5000-episode PPO training.}
+    \label{fig:ppo-actions}
+\end{figure}
+
+\paragraph{Failure analysis.}
+One documented failure (\texttt{bill\_001}) reflects inconsistent scenario scripting (neutral customer becomes angry after correct \texttt{resolve}), not policy error.
+Delivery-issue scenarios with \texttt{very\_angry} customers correctly trigger escalation (e.g.\ \texttt{del\_001}, reward $+3.7$).
+
+\subsection{Hybrid agents on the LLM test suite}
+\label{sec:hybrid-eval}
+
+We then evaluated three dialogue systems---each pairing a decision module with Mistral-7B for surface text---on twenty held-out test dialogues (\texttt{TC\_01}--\texttt{TC\_20}) designed independently of the training corpus.
+
+\subsection{Overall quantitative comparison}
+Table~\ref{tab:summary} reports aggregate metrics on the 20-scenario test suite.
+The Mistral-only baseline achieves a misleading 100\% success rate: it almost never selects terminal actions, hits the turn limit in 95\% of runs, and completes required slots only 15\% of the time---instead over-using \texttt{provide\_info} (96.7\% of actions).
+This highlights why procedural metrics must complement end-label success.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Quantitative comparison on 20 test scenarios (TC\_01--TC\_20).}
+    \label{tab:summary}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Metric} & \textbf{Mistral-Only} & \textbf{Rule-Based} & \textbf{RL + Mistral} \\
+        \midrule
+        Success rate (\%) & 100.0 & 75.0 & \textbf{85.0} \\
+        Slots complete (\%) & 15.0 & 100.0 & 100.0 \\
+        Avg.\ turns & 7.65 & 4.45 & 4.55 \\
+        Avg.\ reward & 0.07 & 4.06 & 3.92 \\
+        Max-turn timeout (\%) & 95.0 & 0.0 & 0.0 \\
+        Escalation rate (\%) & 0.0 & 10.0 & 20.0 \\
+        Resolution rate (\%) & 0.0 & 90.0 & 80.0 \\
+        Avg.\ time (s) & 105.6 & 40.6 & 50.9 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_success_efficiency.pdf}
+    \caption{Task success vs.\ slot completion (left) and dialogue efficiency (right). Mistral-only success is not aligned with information completeness.}
+    \label{fig:success}
+\end{figure}
+
+Both structured agents complete all slots and finish in ${\sim}4.5$ turns on average.
+The RL agent improves overall success from 75\% to 85\%, with the largest gain on \textbf{hard} scenarios (83.3\% vs.\ 50.0\% for rule-based), as shown in Figure~\ref{fig:difficulty}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.78\linewidth]{figures/fig_per_difficulty.pdf}
+    \caption{Success rate by scenario difficulty (easy / medium / hard).}
+    \label{fig:difficulty}
+\end{figure}
+
+\subsection{Policy behavior analysis}
+Figure~\ref{fig:actions} contrasts action histograms.
+The RL policy allocates 40.7\% to \texttt{ask\_info} and 15.4\% to \texttt{apologize}, reflecting learned de-escalation before resolution.
+The rule-based policy distributes mass evenly across greet/ask/confirm (22.5\% each), while Mistral-only collapses to \texttt{provide\_info}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_action_distribution.pdf}
+    \caption{Action usage distributions. RL+Mistral exhibits balanced information-gathering and apology behavior.}
+    \label{fig:actions}
+\end{figure}
+
+Sentiment trajectories (Figure~\ref{fig:sentiment}) show that structured policies recover customer sentiment by mid-dialogue, whereas Mistral-only stagnates near frustrated/angry levels.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.78\linewidth]{figures/fig_sentiment_recovery.pdf}
+    \caption{Mean sentiment score ($-2$ very angry $\rightarrow$ $+2$ satisfied) across dialogue turns.}
+    \label{fig:sentiment}
+\end{figure}
+
+\paragraph{Per-issue patterns.}
+RL matches or exceeds rule-based performance on delivery issues (100\% vs.\ 33.3\%) and maintains perfect fraud escalation.
+Both structured agents fail product-inquiry scenarios (0\%), indicating a coverage gap in the training distribution for low-stakes informational intents.
+Account-access remains challenging for both (50\%), suggesting further reward tuning for verification-heavy flows.
+
+\subsection{Qualitative evaluation}
+Table~\ref{tab:qual} summarizes Gemini judge scores (1--5 scale, higher is better).
+Differences are small ($\leq 0.06$ composite points): Mistral-only scores highest on empathy-related dimensions tied to fluent reassurance, yet fails procedurally.
+RL+Mistral achieves the strongest policy-compliance score (4.70) while maintaining naturalness at 4.0.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Mean qualitative scores (Gemini judge, $n{=}20$ per agent).}
+    \label{tab:qual}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Dimension} & \textbf{Mistral} & \textbf{Rule} & \textbf{RL} \\
+        \midrule
+        Naturalness & 3.90 & 4.00 & 4.00 \\
+        Empathy & 3.38 & 3.23 & 3.27 \\
+        Task helpfulness & 4.33 & 4.30 & 4.35 \\
+        Coherence & 4.83 & 4.58 & 4.60 \\
+        Policy compliance & 4.67 & 4.67 & \textbf{4.70} \\
+        \midrule
+        \textbf{Composite} & \textbf{4.22} & 4.16 & 4.18 \\
+        \bottomrule
+    \end{tabular}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.55\linewidth]{figures/fig_qualitative_radar.pdf}
+    \caption{Radar plot of qualitative dimensions.}
+    \label{fig:radar}
+\end{figure}
+
+\subsection{Discussion}
+Our results support a \textbf{hybrid RL+LLM design} for support automation: RL optimizes sequential constraints that are difficult to prompt reliably, while the LLM handles open-ended language generation.
+The apparent paradox---Mistral-only highest composite quality but worst task execution---arises because judges rate transcript fluency, not whether mandatory escalation or slot-filling occurred.
+
+\paragraph{Limitations.}
+(i) Customer simulation is scripted, not human; (ii) the LLM test suite contains only 20 episodes; (iii) PPO and hybrid evaluations use different scenario pools; (iv) qualitative scores come from an automated judge with known biases \citep{zheng2023mtbench}.
+
+\paragraph{Future work.}
+Fine-tuning on domain-specific FAQs, dialogue-history memory, multimodal inputs (voice/images), and online RL from human feedback (RLHF) are documented in the project roadmap.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented an end-to-end RL pipeline for customer-support dialogue management using PPO on 690 simulated scenarios, integrated with Mistral-7B for natural language.
+The RL+Mistral agent achieves the best balance of success rate (85\%), procedural completeness (100\% slots), and hard-scenario robustness, without degrading qualitative conversation scores relative to baselines.
+This work demonstrates that reinforcement learning remains valuable in the LLM era when \emph{decision structure}---not just text generation---determines service quality.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

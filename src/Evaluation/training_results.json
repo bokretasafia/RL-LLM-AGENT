@@ -1,0 +1,62 @@
+{
+  "version": "v3",
+  "episodes": 5000,
+  "scenarios_total": 690,
+  "split": {
+    "train": 552,
+    "holdout": 138,
+    "holdout_fraction": 0.2
+  },
+  "training_summary": {
+    "best_avg_reward": 4.254,
+    "final_avg_reward_approx": 4.0,
+    "avg_episode_length": 3.7,
+    "ppo_loss_range": [0.1, 0.6],
+    "notes": "Cosine LR decay from episode 1500; no late-training collapse (v2 crashed near ep 4100)"
+  },
+  "evaluation": {
+    "train": {
+      "avg_reward": 4.253,
+      "reward_std": 1.189,
+      "avg_length": 3.69,
+      "success_rate": 88.0
+    },
+    "holdout": {
+      "avg_reward": 4.309,
+      "reward_std": 1.171,
+      "avg_length": 3.75,
+      "success_rate": 89.9
+    }
+  },
+  "success_by_issue": {
+    "account_access": { "train": 100, "holdout": 100 },
+    "account_management": { "train": 100, "holdout": 100 },
+    "fraud_report": { "train": 100, "holdout": 100 },
+    "product_inquiry": { "train": 100, "holdout": 100 },
+    "response_delay": { "train": 100, "holdout": 100 },
+    "product_defect": { "train": 94, "holdout": 96 },
+    "technical_support": { "train": 93, "holdout": 90 },
+    "billing_error": { "train": 85, "holdout": 100 },
+    "refund_request": { "train": 79, "holdout": 60 },
+    "shipping_damage": { "train": 79, "holdout": 67 },
+    "delivery_issue": { "train": 54, "holdout": 62 }
+  },
+  "action_distribution_training": {
+    "ask_info": 29.5,
+    "resolve": 22.9,
+    "confirm_details": 20.0,
+    "apologize": 18.7,
+    "escalate": 4.1,
+    "provide_info": 2.0,
+    "tool_query": 1.0,
+    "end_chat": 1.0,
+    "greet": 0.8
+  },
+  "demo_episodes": [
+    { "scenario_id": "bill_056", "issue": "billing_error", "outcome": "satisfied", "reward": 5.4 },
+    { "scenario_id": "fraud_001", "issue": "fraud_report", "outcome": "escalated", "reward": 5.0 },
+    { "scenario_id": "delay_001", "issue": "response_delay", "outcome": "satisfied", "reward": 4.3 },
+    { "scenario_id": "del_001", "issue": "delivery_issue", "outcome": "escalated_angry", "reward": 3.7 },
+    { "scenario_id": "bill_001", "issue": "billing_error", "outcome": "failed_data_bug", "reward": -0.7 }
+  ]
+}

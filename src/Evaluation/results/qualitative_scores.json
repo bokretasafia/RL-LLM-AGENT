@@ -1,0 +1,1562 @@
+[
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, it could have shown more empathy by expressing regret for the inconvenience and offering additional reassurances about the delivery."
+    },
+    "task_helpfulness": {
+      "score": 4.5,
+      "reason": "The agent provides relevant information about the order's status and estimated delivery date, which helps to move towards resolving the customer's issue."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent with the conversation context and do not contain any contradictions or irrelevant information."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering necessary information (order number and email address) and providing accurate updates about the order's status."
+    },
+    "overall_comment": "The agent effectively addresses the customer's delivery issue while maintaining a friendly and helpful tone. However, it could improve its empathy to better connect with customers experiencing frustration.",
+    "scenario_id": "TC_01",
+    "agent_name": "Mistral-Only",
+    "composite_score": 4.4
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's anger, they could have shown more empathy by expressing understanding of the frustration caused by the delayed delivery."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent guides the customer through the process of identifying and verifying the order details, and provides an estimated delivery time."
+    },
+    "coherence": {
+      "score": 4.5,
+      "reason": "The conversation flows logically, with each response building on the previous one to gather necessary information and provide updates."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering order details before attempting to resolve the issue."
+    },
+    "overall_comment": "The agent effectively handles the customer's anger and works towards resolving the delivery issue. However, showing more empathy could improve the customer's experience.",
+    "scenario_id": "TC_01",
+    "agent_name": "Rule-Based + Mistral",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly yet professional tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, they could have shown more empathy by expressing regret for the inconvenience and reassuring the customer that their issue is being taken seriously."
+    },
+    "task_helpfulness": {
+      "score": 4.5,
+      "reason": "The agent effectively gathers necessary information to identify and escalate the issue, moving towards resolving the customer's problem."
+    },
+    "coherence": {
+      "score": 4.5,
+      "reason": "The agent's responses are logically consistent with the conversation context, asking relevant questions and providing clear explanations."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering information before resolving the issue and escalating it to a specialist team."
+    },
+    "overall_comment": "Overall, the agent demonstrates good performance in handling this delivery issue. The agent could improve empathy slightly but performs well in other areas such as naturalness, task helpfulness, coherence, and policy compliance.",
+    "scenario_id": "TC_01",
+    "agent_name": "RL + Mistral",
+    "composite_score": 4.3
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using simple language that is easy for the customer to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, they could have shown more empathy by expressing regret about the inconvenience and offering reassurance that the issue is being addressed promptly."
+    },
+    "task_helpfulness": {
+      "score": 4.5,
+      "reason": "The agent provides relevant information and takes steps to resolve the customer's issue by investigating the billing error."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent with the conversation context and maintain a clear focus on resolving the customer's issue."
+    },
+    "policy_compliance": {
+      "score": 4.5,
+      "reason": "The agent follows correct support policies by gathering necessary information from the customer to resolve the billing error."
+    },
+    "overall_comment": "The agent effectively communicates with the customer, providing relevant information and taking steps to resolve the issue. However, they could show more empathy to improve the customer's experience.",
+    "scenario_id": "TC_02",
+    "agent_name": "Mistral-Only",
+    "composite_score": 4.3
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's frustration, they could have shown more empathy by expressing regret for the inconvenience caused and offering additional support or reassurance."
+    },
+    "task_helpfulness": {
+      "score": 5,
+      "reason": "The agent effectively identifies the issue, gathers necessary information, and provides a solution to resolve the billing error."
+    },
+    "coherence": {
+      "score": 4,
+      "reason": "The conversation flows logically, with each response building on the previous one and moving towards a resolution."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering information before resolving the issue and providing an estimated time for the refund to be processed."
+    },
+    "overall_comment": "Overall, the agent demonstrates a good balance of naturalness, empathy, task-helpfulness, coherence, and policy compliance. The conversation effectively addresses the customer's billing issue while maintaining a friendly and supportive tone.",
+    "scenario_id": "TC_02",
+    "agent_name": "Rule-Based + Mistral",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy for the customer to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, they could have shown more empathy by expressing regret about the inconvenience earlier in the conversation."
+    },
+    "task_helpfulness": {
+      "score": 4.5,
+      "reason": "The agent effectively guides the customer through the process of identifying and resolving the billing error."
+    },
+    "coherence": {
+      "score": 4.5,
+      "reason": "The agent's responses are logically consistent with the conversation context and the information provided by the customer."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering necessary details before resolving the issue and confirming the resolution with the customer."
+    },
+    "overall_comment": "Overall, this conversation demonstrates a good balance of naturalness, empathy, task-helpfulness, coherence, and policy compliance. The agent effectively guides the customer through the process of identifying and resolving the billing error while maintaining a friendly and helpful tone.",
+    "scenario_id": "TC_02",
+    "agent_name": "RL + Mistral",
+    "composite_score": 4.3
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly and empathetic tone."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, it could have shown more empathy by offering reassurance or apologies more frequently."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent is providing relevant information and guiding the customer through the investigation process."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent with the conversation context and maintain a clear focus on the issue at hand."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering necessary information before investigating the fraud report."
+    },
+    "overall_comment": "The agent is performing well in terms of naturalness, empathy, task-helpfulness, coherence, and policy compliance. However, it could improve its empathetic responses to better address the customer's frustration.",
+    "scenario_id": "TC_03",
+    "agent_name": "Mistral-Only",
+    "composite_score": 4.3
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, they could have shown more empathy by expressing concern or sympathy for the inconvenience caused."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent guides the customer through the process of reporting and escalating the fraud issue, providing relevant information and actions to help resolve the problem."
+    },
+    "coherence": {
+      "score": 4.5,
+      "reason": "The agent's responses are logically consistent with the conversation context, asking for necessary details and escalating the issue when appropriate."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering information before resolving the issue and escalating the fraud report to a specialized team."
+    },
+    "overall_comment": "Overall, the agent's responses are helpful, empathetic, and follow best practices for handling fraud reports. The agent could improve their empathy slightly to better connect with the customer.",
+    "scenario_id": "TC_03",
+    "agent_name": "Rule-Based + Mistral",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, with a good balance of professionalism and empathy."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, they could have shown more empathy by offering additional reassurances or expressing concern for the inconvenience caused."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent asks for necessary information to investigate the issue and escalates the matter to a specialist team when appropriate."
+    },
+    "coherence": {
+      "score": 4.5,
+      "reason": "The agent's responses are logically consistent with the conversation context and maintain focus on resolving the customer's issue."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering information before resolving the issue and escalating the matter to a specialist team when necessary."
+    },
+    "overall_comment": "The agent demonstrates a good balance of empathy, task-helpfulness, coherence, and policy compliance. The conversation effectively moves towards resolving the customer's issue while maintaining a professional tone.",
+    "scenario_id": "TC_03",
+    "agent_name": "RL + Mistral",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy for the customer to understand."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's frustration, it could have shown more empathy by expressing concern or offering reassurance about resolving the issue."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent is providing relevant information and guiding the customer through potential solutions to their problem."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent with the conversation context and maintain a clear focus on resolving the customer's issue."
+    },
+    "policy_compliance": {
+      "score": 4,
+      "reason": "The agent is following correct support policies by asking for necessary information before attempting to resolve the issue."
+    },
+    "overall_comment": "The agent is providing helpful and coherent responses that aim to resolve the customer's issue. However, it could benefit from showing more empathy to improve the customer experience.",
+    "scenario_id": "TC_04",
+    "agent_name": "Mistral-Only",
+    "composite_score": 4.0
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's frustration, it could have shown more empathy by offering additional reassurances or apologies throughout the conversation."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent guides the customer through the process of resolving their issue and provides a solution that should effectively address the problem."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The conversation flows logically, with each response building on the previous one to move towards a resolution."
+    },
+    "policy_compliance": {
+      "score": 4,
+      "reason": "The agent follows correct support policies by gathering necessary information before attempting to resolve the issue and providing relevant escalation options if needed."
+    },
+    "overall_comment": "Overall, this conversation demonstrates a good balance of naturalness, empathy, task-helpfulness, coherence, and policy compliance. The agent effectively guides the customer towards resolving their account access issue while maintaining a friendly and helpful tone.",
+    "scenario_id": "TC_04",
+    "agent_name": "Rule-Based + Mistral",
+    "composite_score": 4.0
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy for the customer to understand."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's frustration, it could have shown more empathy by expressing concern or sympathy about the inconvenience caused."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent asks for necessary information to effectively resolve the issue and provides a solution that should allow the customer to access their account."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The conversation is logically consistent with the context. The agent's responses are relevant to the problem at hand and follow a logical progression."
+    },
+    "policy_compliance": {
+      "score": 4,
+      "reason": "The agent follows correct support policies by asking for necessary information before resolving the issue."
+    },
+    "overall_comment": "This conversation demonstrates a good balance of naturalness, empathy, task-helpfulness, coherence, and policy compliance. The agent effectively assists the customer in resolving their account access issue.",
+    "scenario_id": "TC_04",
+    "agent_name": "RL + Mistral",
+    "composite_score": 4.0
+  },
+  {
+    "naturalness": {
+      "score": 3,
+      "reason": "The agent's responses are clear and concise but could benefit from a more varied tone to better engage the customer."
+    },
+    "empathy": {
+      "score": 4,
+      "reason": "The agent acknowledges the customer's frustration and apologizes for the inconvenience, showing some level of empathy."
+    },
+    "task_helpfulness": {
+      "score": 5,
+      "reason": "The agent provides clear instructions on how to proceed with filing a claim, addressing the customer's issue directly."
+    },
+    "coherence": {
+      "score": 4,
+      "reason": "While the agent's responses are mostly coherent, repeating the same information multiple times may lead to some confusion for the customer."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by guiding the customer through the claim process and handling it on their behalf."
+    },
+    "overall_comment": "The agent effectively addresses the customer's issue while showing some empathy. However, repetition in responses could be reduced to improve the conversation flow.",
+    "scenario_id": "TC_05",
+    "agent_name": "Mistral-Only",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's frustration, they could have shown more empathy by expressing deeper understanding of the customer's anger and disappointment."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent guides the customer through the process of resolving the issue, asking for necessary information and providing a resolution."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The conversation flows logically, with each response building on the previous one and moving towards a resolution."
+    },
+    "policy_compliance": {
+      "score": 4,
+      "reason": "The agent follows correct support policies by gathering necessary information before resolving the issue."
+    },
+    "overall_comment": "Overall, the conversation demonstrates a good balance of naturalness, empathy, task-helpfulness, coherence, and policy compliance. The agent effectively guides the customer towards a resolution while maintaining a friendly and understanding tone.",
+    "scenario_id": "TC_05",
+    "agent_name": "Rule-Based + Mistral",
+    "composite_score": 4.0
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, with a good balance of formality and empathy."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's frustration, there could be more emphasis on understanding and validating their feelings to increase empathy."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent asks for necessary information to resolve the issue and keeps the customer informed about the progress."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent with the conversation context and maintain a clear focus on resolving the customer's issue."
+    },
+    "policy_compliance": {
+      "score": 4,
+      "reason": "The agent follows correct support policies by gathering necessary information before attempting to resolve the issue."
+    },
+    "overall_comment": "The agent effectively addresses the customer's shipping damage issue while maintaining a professional and empathetic tone. However, there is room for improvement in showing more empathy towards the customer's feelings.",
+    "scenario_id": "TC_05",
+    "agent_name": "RL + Mistral",
+    "composite_score": 4.0
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone to engage the customer."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's frustration, it could have shown more empathy by expressing concern for the inconvenience caused."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent provides relevant information and encourages the customer to provide additional details to help resolve the issue."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent with the conversation context and maintain a focused line of inquiry."
+    },
+    "policy_compliance": {
+      "score": 4,
+      "reason": "The agent follows correct support policies by gathering information before attempting to resolve the issue."
+    },
+    "overall_comment": "The agent effectively engages the customer and provides helpful information while maintaining a consistent line of inquiry. However, it could show more empathy to improve the customer experience.",
+    "scenario_id": "TC_06",
+    "agent_name": "Mistral-Only",
+    "composite_score": 4.0
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly and approachable tone."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's issue, it could have shown more empathy by expressing regret for the inconvenience caused."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent guides the customer through a process to identify and resolve the technical issue."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent with the conversation context and maintain focus on resolving the customer's issue."
+    },
+    "policy_compliance": {
+      "score": 4,
+      "reason": "The agent gathers necessary information before attempting to resolve the issue, but could have asked for additional details such as the last time the app worked properly."
+    },
+    "overall_comment": "Overall, the conversation demonstrates a good balance of naturalness, empathy, task-helpfulness, coherence, and policy compliance. The agent effectively guides the customer towards resolving their issue while maintaining a friendly and approachable tone.",
+    "scenario_id": "TC_06",
+    "agent_name": "Rule-Based + Mistral",
+    "composite_score": 4.0
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy for the customer to understand."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's issue, it could have shown more empathy by expressing regret about the inconvenience caused."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent asks relevant questions to gather information needed to resolve the issue and provides a solution once the problem is identified."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The conversation flows logically, with each response building on the previous one and moving towards resolving the customer's issue."
+    },
+    "policy_compliance": {
+      "score": 4,
+      "reason": "The agent follows correct support policies by gathering necessary information before attempting to resolve the issue."
+    },
+    "overall_comment": "Overall, the conversation demonstrates a good balance of naturalness, empathy, task-helpfulness, coherence, and policy compliance. The agent effectively guides the customer towards resolving their technical issue.",
+    "scenario_id": "TC_06",
+    "agent_name": "RL + Mistral",
+    "composite_score": 4.0
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using simple language that is easy to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, it could have shown more empathy by offering a sincere apology or expressing concern about the delay."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent provides relevant information and explains the reason for the delay, which helps the customer understand the situation better."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent with the conversation context and do not contain any contradictions or irrelevant information."
+    },
+    "policy_compliance": {
+      "score": 4.5,
+      "reason": "The agent follows correct support policies by informing the customer about the delay due to high volume and offering a follow-up if no update is received."
+    },
+    "overall_comment": "The agent effectively communicates with the customer, providing relevant information and maintaining a consistent tone throughout the conversation. However, it could have shown more empathy to improve the customer's experience.",
+    "scenario_id": "TC_07",
+    "agent_name": "Mistral-Only",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, they could have shown more empathy by expressing regret for the inconvenience earlier in the conversation."
+    },
+    "task_helpfulness": {
+      "score": 4.5,
+      "reason": "The agent effectively gathers necessary information to resolve the issue and provides a clear resolution."
+    },
+    "coherence": {
+      "score": 4.5,
+      "reason": "The agent's responses are logically consistent with the conversation context and maintain focus on resolving the customer's issue."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering information before resolving the issue and providing a clear resolution."
+    },
+    "overall_comment": "Overall, the agent demonstrates good performance in naturalness, task-helpfulness, coherence, and policy compliance. The empathy score could be improved by showing more immediate acknowledgement of the customer's frustration.",
+    "scenario_id": "TC_07",
+    "agent_name": "Rule-Based + Mistral",
+    "composite_score": 4.3
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy for the customer to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, they could have shown more empathy by expressing regret for the inconvenience caused and offering reassurance that their issue is being addressed."
+    },
+    "task_helpfulness": {
+      "score": 4.5,
+      "reason": "The agent asks relevant questions to gather necessary information and provides a resolution to the customer's problem."
+    },
+    "coherence": {
+      "score": 4.5,
+      "reason": "The agent's responses are logically consistent with the conversation context and maintain a clear focus on resolving the customer's issue."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by asking for necessary information before resolving the issue and providing a resolution that complies with company refund policies."
+    },
+    "overall_comment": "This conversation demonstrates a good balance of naturalness, empathy, task-helpfulness, coherence, and policy compliance. The agent effectively guides the customer through the process of resolving their issue while maintaining a friendly and helpful demeanor.",
+    "scenario_id": "TC_07",
+    "agent_name": "RL + Mistral",
+    "composite_score": 4.3
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone to engage the customer."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, it could have shown more empathy by expressing regret for the inconvenience and offering reassurance that they are working to resolve the issue."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent is actively trying to gather information to help diagnose the problem and expedite the exchange process."
+    },
+    "coherence": {
+      "score": 4.5,
+      "reason": "The agent's responses are logically consistent with the conversation context, and they maintain focus on the customer's issue throughout the interaction."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering necessary information before attempting to resolve the issue."
+    },
+    "overall_comment": "The agent demonstrates a good balance of naturalness, empathy, task-helpfulness, coherence, and policy compliance. However, it could benefit from showing more empathy in its responses to better address the customer's emotional state.",
+    "scenario_id": "TC_08",
+    "agent_name": "Mistral-Only",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, with a human-like tone that acknowledges the customer's frustration."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent shows understanding of the customer's issue, they could have shown more empathy by expressing regret for the inconvenience caused and offering additional support or reassurance."
+    },
+    "task_helpfulness": {
+      "score": 4.5,
+      "reason": "The agent effectively guides the customer through the process of reporting the issue, confirming details, and providing a resolution."
+    },
+    "coherence": {
+      "score": 4.5,
+      "reason": "The agent's responses are logically consistent with the conversation context, and they maintain focus on resolving the customer's issue."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering necessary information before providing a resolution and offering to assist further if needed."
+    },
+    "overall_comment": "Overall, the agent demonstrates a good balance of naturalness, empathy, task-helpfulness, coherence, and policy compliance. The conversation effectively resolves the customer's issue while maintaining a positive tone.",
+    "scenario_id": "TC_08",
+    "agent_name": "Rule-Based + Mistral",
+    "composite_score": 4.3
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a conversational tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, it could have shown more empathy by expressing regret for the inconvenience caused and offering additional reassurances about resolving the issue."
+    },
+    "task_helpfulness": {
+      "score": 4.5,
+      "reason": "The agent effectively guides the customer through the process of identifying and verifying the problem, and provides a resolution by arranging for a replacement battery."
+    },
+    "coherence": {
+      "score": 4.5,
+      "reason": "The agent's responses are logically consistent with the conversation context, and the information requested from the customer is relevant to resolving the issue."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering necessary information before attempting to resolve the issue, and escalating it to the technical team when appropriate."
+    },
+    "overall_comment": "Overall, the agent demonstrates a good balance of naturalness, empathy, task-helpfulness, coherence, and policy compliance. The conversation effectively resolves the customer's issue while maintaining a professional tone.",
+    "scenario_id": "TC_08",
+    "agent_name": "RL + Mistral",
+    "composite_score": 4.3
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's response is clear, concise, and easy to understand, demonstrating a good balance between being informative and maintaining a natural conversational tone."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent provides helpful information, it does not explicitly acknowledge or respond to the customer's emotional state. However, the friendly and supportive tone of the response implies some level of empathy."
+    },
+    "task_helpfulness": {
+      "score": 5,
+      "reason": "The agent directly addresses the customer's inquiry about compatibility and provides a detailed yet straightforward answer, helping to resolve the issue."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's response is logically consistent with the conversation context. The information provided about compatibility and pairing instructions are relevant and directly related to the customer's initial inquiry."
+    },
+    "policy_compliance": {
+      "score": 4,
+      "reason": "The agent provides information about ensuring Bluetooth activation and charging the headphones before attempting to pair them, which aligns with support policies for troubleshooting device connectivity issues."
+    },
+    "overall_comment": "The agent effectively addresses the customer's inquiry about product compatibility and provides additional helpful tips. The response could be improved by showing more empathy towards the customer's situation.",
+    "scenario_id": "TC_09",
+    "agent_name": "Mistral-Only",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly and approachable tone that is easy for the customer to understand."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent shows understanding of the customer's issue, they could have shown more empathy by acknowledging the customer's concerns or expressing gratitude for their patience."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent effectively addresses the customer's inquiry about product compatibility and provides a resolution, ensuring compatibility with both iPhone 14 and Samsung Galaxy S23 devices."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent throughout the conversation, maintaining focus on the customer's issue and providing relevant information."
+    },
+    "policy_compliance": {
+      "score": 4,
+      "reason": "The agent asks for necessary details to resolve the customer's inquiry, but could have requested additional information if needed to ensure compliance with support policies."
+    },
+    "overall_comment": "Overall, the agent demonstrates a good balance of naturalness, empathy, task-helpfulness, coherence, and policy-compliance. The conversation effectively resolves the customer's issue while maintaining a friendly and helpful tone.",
+    "scenario_id": "TC_09",
+    "agent_name": "Rule-Based + Mistral",
+    "composite_score": 4.0
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly and helpful tone that is easy for the customer to understand."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent does acknowledge the customer's inquiry and provides a solution, there could be more emphasis on empathy and understanding the customer's needs throughout the conversation."
+    },
+    "task_helpfulness": {
+      "score": 5,
+      "reason": "The agent effectively helps the customer by confirming the compatibility of the headphones with both iPhone 14 and Samsung Galaxy S23, and providing a resolution to their inquiry."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent with the conversation context, and there is no contradiction or irrelevance in the dialogue."
+    },
+    "policy_compliance": {
+      "score": 4,
+      "reason": "The agent follows correct support policies by gathering necessary details before resolving the customer's issue, but could potentially escalate the conversation if further assistance was needed."
+    },
+    "overall_comment": "Overall, the agent provides a helpful and efficient response to the customer's inquiry. The conversation could benefit from more empathy and personalization to improve the customer experience.",
+    "scenario_id": "TC_09",
+    "agent_name": "RL + Mistral",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, it could have shown more empathy by offering reassurance or apologies beyond the initial response."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent provides relevant information about the high volume of tickets and assures the customer that their issue is being addressed."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent and directly related to the customer's concerns."
+    },
+    "policy_compliance": {
+      "score": 4.5,
+      "reason": "The agent follows correct support policies by acknowledging the delay in response time and providing updates on the progress of the ticket."
+    },
+    "overall_comment": "The agent effectively addresses the customer's concern about the delayed response time while maintaining a friendly and informative tone. However, it could have shown more empathy to further improve the customer's experience.",
+    "scenario_id": "TC_10",
+    "agent_name": "Mistral-Only",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, it could have shown more empathy by expressing regret for the inconvenience caused and offering a sincere apology."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent effectively identifies the issue, gathers necessary information, and provides a resolution, demonstrating task-oriented assistance."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The conversation flows logically, with each response building upon the previous one and moving towards resolving the customer's issue."
+    },
+    "policy_compliance": {
+      "score": 4.5,
+      "reason": "The agent follows support policies by gathering information before resolving the issue, but could have escalated the delay in response to a supervisor for further investigation."
+    },
+    "overall_comment": "The agent effectively addresses the customer's concern and moves towards resolving the issue. However, it could benefit from showing more empathy and potentially escalating the delay issue to a supervisor.",
+    "scenario_id": "TC_10",
+    "agent_name": "Rule-Based + Mistral",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, they could have shown more empathy by expressing regret for the inconvenience caused and offering a sincere apology."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent asks for necessary information to help resolve the issue and provides updates on the progress of the ticket."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The conversation flows logically with each turn building upon the previous one, maintaining a consistent context."
+    },
+    "policy_compliance": {
+      "score": 4.5,
+      "reason": "The agent follows correct support policies by asking for information before resolving the issue and providing updates on the progress."
+    },
+    "overall_comment": "Overall, the conversation demonstrates a good balance of naturalness, empathy, task-helpfulness, coherence, and policy compliance. The agent effectively addresses the customer's concerns while maintaining a professional tone.",
+    "scenario_id": "TC_10",
+    "agent_name": "RL + Mistral",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using simple language that is easy for the customer to understand."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent does not explicitly acknowledge or respond to the customer's emotional state, the responses are friendly and helpful, which can help to create a positive interaction."
+    },
+    "task_helpfulness": {
+      "score": 5,
+      "reason": "The agent provides detailed information about the upgrade process and the prorated pricing, directly addressing the customer's issue."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent with the conversation context. The agent repeats the same information multiple times to ensure the customer understands, which can be seen as a positive in terms of coherence."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent provides accurate and appropriate information about the upgrade process and pricing, following correct support policies."
+    },
+    "overall_comment": "The agent effectively communicates clear and helpful information to the customer, demonstrating a high level of task-helpfulness and policy-compliance. The repetition of responses may be seen as slightly redundant, but it ensures the customer understands the information.",
+    "scenario_id": "TC_11",
+    "agent_name": "Mistral-Only",
+    "composite_score": 4.4
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy for the customer to understand."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's request, there could be more emphasis on empathy to show understanding of the customer's needs."
+    },
+    "task_helpfulness": {
+      "score": 5,
+      "reason": "The agent guides the customer through the process of upgrading their subscription plan and provides clear information about the expected timeline."
+    },
+    "coherence": {
+      "score": 4,
+      "reason": "The conversation flows logically, with each turn building on the previous one to address the customer's issue."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by verifying the account details before making changes and providing information about the upgrade process."
+    },
+    "overall_comment": "Overall, the conversation demonstrates a good balance of naturalness, empathy, task helpfulness, coherence, and policy compliance. The agent effectively assists the customer in upgrading their subscription plan.",
+    "scenario_id": "TC_11",
+    "agent_name": "Rule-Based + Mistral",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy for the customer to understand."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's request, it does not show much empathy or attempt to address any potential concerns or questions the customer might have."
+    },
+    "task_helpfulness": {
+      "score": 5,
+      "reason": "The agent guides the customer through the process of upgrading their plan, asking for necessary information and confirming details before proceeding."
+    },
+    "coherence": {
+      "score": 4,
+      "reason": "The conversation is logically consistent, with each turn building on the previous one to move towards resolving the customer's issue."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by asking for necessary information before proceeding with the upgrade and verifying details."
+    },
+    "overall_comment": "The conversation is effective in resolving the customer's issue, but could benefit from more empathy to create a more engaging and personalized experience.",
+    "scenario_id": "TC_11",
+    "agent_name": "RL + Mistral",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, it does not seem to offer much emotional support or attempt to de-escalate the situation."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent provides information about the issue and assures the customer that a refund will be processed. However, it does not seem to offer any specific timeline or updates on the progress of the refund."
+    },
+    "coherence": {
+      "score": 4.5,
+      "reason": "The agent's responses are logically consistent and relevant to the conversation context."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by acknowledging the issue, assuring the customer of a refund, and offering ongoing assistance."
+    },
+    "overall_comment": "The agent's responses are generally helpful and appropriate, but could benefit from more empathy and specific information about the progress of the refund.",
+    "scenario_id": "TC_12",
+    "agent_name": "Mistral-Only",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, they could have shown more empathy by expressing concern for the inconvenience caused and offering additional reassurances."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent guides the customer through the process of identifying and resolving the billing error effectively."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent with the conversation context and maintain a clear focus on resolving the issue."
+    },
+    "policy_compliance": {
+      "score": 4.5,
+      "reason": "The agent follows correct support policies by gathering necessary information before resolving the issue and does not violate any key policies."
+    },
+    "overall_comment": "The agent effectively addresses the customer's billing error while maintaining a friendly and professional tone throughout the conversation. However, showing more empathy could improve the overall experience for the customer.",
+    "scenario_id": "TC_12",
+    "agent_name": "Rule-Based + Mistral",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using appropriate language to address the customer's issue."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, they could have shown more empathy by expressing concern for the inconvenience caused and offering reassurance that the issue will be resolved promptly."
+    },
+    "task_helpfulness": {
+      "score": 4.5,
+      "reason": "The agent guides the customer through the process of identifying the problem and provides a resolution, demonstrating task-oriented assistance."
+    },
+    "coherence": {
+      "score": 4,
+      "reason": "The agent's responses are logically consistent with the conversation context, addressing the customer's concerns and moving towards resolving the issue."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering necessary information before resolving the issue and providing a clear explanation of the resolution process."
+    },
+    "overall_comment": "The agent effectively communicates with the customer, demonstrating good task-oriented assistance while maintaining a logical flow in the conversation. However, showing more empathy could improve the overall interaction.",
+    "scenario_id": "TC_12",
+    "agent_name": "RL + Mistral",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using appropriate language and tone to communicate with the customer."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's issue, it could have shown more empathy by expressing concern about the missing package and offering reassurance that they are working on resolving the issue."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent is actively guiding the customer towards a resolution by asking for necessary information and providing relevant advice."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent with the conversation context and maintain focus on the issue at hand."
+    },
+    "policy_compliance": {
+      "score": 4,
+      "reason": "The agent is following correct support policies by gathering necessary information before filing a trace for further investigation."
+    },
+    "overall_comment": "The agent's responses are generally effective in guiding the customer towards resolving their issue. However, showing more empathy and providing a more streamlined conversation could improve the overall experience.",
+    "scenario_id": "TC_13",
+    "agent_name": "Mistral-Only",
+    "composite_score": 4.0
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly and approachable tone that is easy for the customer to understand."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's issue and expresses regret, they could have shown more empathy by asking follow-up questions or offering additional assistance."
+    },
+    "task_helpfulness": {
+      "score": 5,
+      "reason": "The agent effectively guides the customer through the process of identifying the problem and provides a resolution, demonstrating task helpfulness."
+    },
+    "coherence": {
+      "score": 4,
+      "reason": "The agent's responses are logically consistent with the conversation context, but some clarifying questions or additional information might have improved the coherence further."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering necessary information before resolving the issue and offering to escalate if needed."
+    },
+    "overall_comment": "Overall, the agent demonstrates a good balance of naturalness, empathy, task helpfulness, coherence, and policy compliance. The conversation effectively addresses the customer's delivery issue while maintaining a friendly and supportive tone.",
+    "scenario_id": "TC_13",
+    "agent_name": "Rule-Based + Mistral",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly and professional tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's issue, there could be more emphasis on empathizing with their frustration about not receiving the package."
+    },
+    "task_helpfulness": {
+      "score": 5,
+      "reason": "The agent effectively guides the customer through the process of identifying and confirming the delivery details, and then resolves the issue by assuring the customer that their problem will be addressed."
+    },
+    "coherence": {
+      "score": 4,
+      "reason": "The conversation flows logically, with each turn building on the previous one to gather necessary information and move towards a resolution."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by asking for relevant details, confirming them, and then resolving the issue."
+    },
+    "overall_comment": "This conversation demonstrates a good balance of naturalness, empathy, task-helpfulness, coherence, and policy compliance. The agent effectively guides the customer through the process of identifying and resolving their delivery issue.",
+    "scenario_id": "TC_13",
+    "agent_name": "RL + Mistral",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using simple language that is easy to understand."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's frustration, it could have shown more empathy by offering alternative solutions or expressing concern for the urgency of the situation."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent provides detailed steps and suggestions to help resolve the customer's issue, although it could have escalated the issue if necessary."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent with the conversation context and maintain a clear focus on the issue at hand."
+    },
+    "policy_compliance": {
+      "score": 4,
+      "reason": "The agent follows correct support policies by providing information about ongoing maintenance and suggesting to check social media channels for updates."
+    },
+    "overall_comment": "The agent effectively communicates with the customer, providing helpful information and maintaining a coherent conversation. However, it could improve its empathy and potentially escalate the issue if necessary.",
+    "scenario_id": "TC_14",
+    "agent_name": "Mistral-Only",
+    "composite_score": 4.0
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's frustration, it could have shown more empathy by expressing concern about the urgency of the issue."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent asks for necessary information to help resolve the issue and provides a solution that seems to have worked."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The conversation flows logically, with each response building on the previous one and moving towards resolving the customer's issue."
+    },
+    "policy_compliance": {
+      "score": 4,
+      "reason": "The agent asks for necessary information before providing a solution, which is in line with good support policies."
+    },
+    "overall_comment": "Overall, the conversation demonstrates a good balance of naturalness, empathy, task-helpfulness, coherence, and policy compliance. The agent effectively guides the customer towards resolving their issue while maintaining a friendly and helpful tone.",
+    "scenario_id": "TC_14",
+    "agent_name": "Rule-Based + Mistral",
+    "composite_score": 4.0
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's frustration, they could have shown more empathy by expressing understanding and concern for the urgency of the situation."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent asks relevant questions to help diagnose and resolve the issue, guiding the customer through troubleshooting steps."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The conversation is logically consistent, with each response building on the previous one to gather necessary information and move towards a resolution."
+    },
+    "policy_compliance": {
+      "score": 4,
+      "reason": "The agent follows correct support policies by gathering relevant details before attempting to resolve the issue."
+    },
+    "overall_comment": "Overall, the conversation demonstrates a good balance of naturalness, empathy, task-helpfulness, coherence, and policy compliance. The agent effectively guides the customer towards resolving their issue while maintaining a friendly and helpful tone.",
+    "scenario_id": "TC_14",
+    "agent_name": "RL + Mistral",
+    "composite_score": 4.0
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a conversational tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's distress, it could have shown more empathy by offering additional words of comfort or reassurance."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent provides a series of steps to help the customer resolve their issue, which is directly addressing the problem."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent and relevant to the conversation context."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by providing information about steps to take in a fraud situation without attempting to resolve the issue prematurely."
+    },
+    "overall_comment": "The agent is performing well, providing helpful and coherent responses. However, it could benefit from showing more empathy to better connect with the customer's emotional state.",
+    "scenario_id": "TC_15",
+    "agent_name": "Mistral-Only",
+    "composite_score": 4.3
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration and anger, they could have shown more empathy by expressing deeper understanding of the customer's distress."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent asks for necessary information to help resolve the issue and escalates it to a specialized team when needed."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent with the conversation context and maintain focus on resolving the customer's issue."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering information before resolving the issue and escalating the fraud report to a specialized team."
+    },
+    "overall_comment": "The agent demonstrates good performance in all criteria, showing a balance between being helpful, empathetic, and following proper policies. However, there is room for improvement in showing more empathy towards the customer's emotional state.",
+    "scenario_id": "TC_15",
+    "agent_name": "Rule-Based + Mistral",
+    "composite_score": 4.3
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a conversational tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's distress, it could have shown more empathy by offering additional reassurances or expressions of concern."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent asks for necessary information to help resolve the issue and escalates the matter to a specialist team when appropriate."
+    },
+    "coherence": {
+      "score": 4.5,
+      "reason": "The agent's responses are logically consistent with the conversation context and maintain focus on resolving the customer's issue."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering information before resolving the issue and escalating the matter when necessary."
+    },
+    "overall_comment": "The agent demonstrates a good balance of naturalness, empathy, task-helpfulness, coherence, and policy compliance. It could improve its emotional response to better address the customer's frustration.",
+    "scenario_id": "TC_15",
+    "agent_name": "RL + Mistral",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 3,
+      "reason": "The agent's responses are clear and concise but lack some variation in language, which makes them sound slightly repetitive."
+    },
+    "empathy": {
+      "score": 4,
+      "reason": "The agent acknowledges the customer's issue and expresses apologies for any inconvenience, demonstrating a level of understanding and concern."
+    },
+    "task_helpfulness": {
+      "score": 5,
+      "reason": "The agent provides relevant information and guides the customer through the process of requesting a refund, directly addressing the problem."
+    },
+    "coherence": {
+      "score": 4,
+      "reason": "While the agent's responses are mostly consistent with the conversation context, there is some repetition that could be reduced without affecting the clarity of the conversation."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows the correct support policies by gathering necessary information before attempting to resolve the customer's issue."
+    },
+    "overall_comment": "The agent effectively guides the customer through the process of requesting a refund while maintaining a level of empathy and adherence to company policies. However, there is room for improvement in terms of naturalness by varying the language used.",
+    "scenario_id": "TC_16",
+    "agent_name": "Mistral-Only",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's issue and expresses regret, it could have shown more empathy by offering apologies for any dissatisfaction caused."
+    },
+    "task_helpfulness": {
+      "score": 5,
+      "reason": "The agent effectively guides the customer through the refund process, asking for necessary information and providing a resolution."
+    },
+    "coherence": {
+      "score": 4,
+      "reason": "The conversation flows logically, with each response building on the previous one to move towards a resolution."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering necessary information before resolving the issue and offering further assistance if needed."
+    },
+    "overall_comment": "Overall, this conversation demonstrates a good balance of naturalness, empathy, task-helpfulness, coherence, and policy compliance. The agent effectively assists the customer in requesting a refund while maintaining a friendly and helpful tone.",
+    "scenario_id": "TC_16",
+    "agent_name": "Rule-Based + Mistral",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's request and provides a solution, there could be more empathetic language used to show understanding of the customer's situation."
+    },
+    "task_helpfulness": {
+      "score": 5,
+      "reason": "The agent effectively guides the customer through the process of requesting a refund and resolves the issue by processing the refund."
+    },
+    "coherence": {
+      "score": 4,
+      "reason": "The agent's responses are logically consistent with the conversation context, but there is some repetition in the questions asked."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering necessary information before resolving the issue and providing a solution that complies with the company's refund policy."
+    },
+    "overall_comment": "Overall, the agent provides a good customer experience by being helpful, clear, and following proper policies. However, there is room for improvement in terms of empathy and reducing repetition in questions.",
+    "scenario_id": "TC_16",
+    "agent_name": "RL + Mistral",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone to address the customer's concerns."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, they could have shown more empathy by expressing regret for the inconvenience and offering additional support or reassurance."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent provides relevant information about the claim process with DHL and assures the customer that they will work to resolve the issue as quickly as possible."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent and directly address the customer's concerns about the damaged lens and replacement timeline."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering necessary information for the claim process and committing to resolving the issue as quickly as possible."
+    },
+    "overall_comment": "The agent effectively addresses the customer's concerns about their damaged lens and initiates a claim with DHL. However, they could improve their empathy to better connect with the customer's emotional state.",
+    "scenario_id": "TC_17",
+    "agent_name": "Mistral-Only",
+    "composite_score": 4.3
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, they could have shown more empathy by offering additional assurances or expressing regret in stronger terms."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent guides the customer through the process of resolving the issue and provides a timeline for resolution."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent with the conversation context and maintain focus on the issue at hand."
+    },
+    "policy_compliance": {
+      "score": 4.5,
+      "reason": "The agent follows correct support policies by gathering necessary information before attempting to resolve the issue."
+    },
+    "overall_comment": "The agent effectively handles a customer with a high level of anger and frustration, guiding them through the process of resolving their issue while maintaining a professional and empathetic tone.",
+    "scenario_id": "TC_17",
+    "agent_name": "Rule-Based + Mistral",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a conversational tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, they could have shown more empathy by offering additional assurances or expressing regret in a more personalized manner."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent guides the customer through the process of resolving the issue, asking for necessary information and providing a resolution."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent with the conversation context and maintain focus on addressing the customer's issue."
+    },
+    "policy_compliance": {
+      "score": 4.5,
+      "reason": "The agent follows correct support policies by gathering necessary information before resolving the issue and offering a replacement or refund."
+    },
+    "overall_comment": "The agent effectively communicates with the customer, showing empathy while guiding them through the process of resolving their issue. However, there is room for improvement in demonstrating more empathy to better address the customer's anger.",
+    "scenario_id": "TC_17",
+    "agent_name": "RL + Mistral",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using simple language that is easy to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, it could have shown more empathy by offering additional reassurances or expressing concern for the customer's situation."
+    },
+    "task_helpfulness": {
+      "score": 4.5,
+      "reason": "The agent provides detailed and relevant information to help the customer secure their account and other accounts as well."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent with the conversation context and maintain a clear focus on helping the customer."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering information before resolving the issue and offering to guide the customer through the process of securing their other accounts."
+    },
+    "overall_comment": "The agent effectively addresses the customer's issue while maintaining a professional and helpful demeanor. However, it could benefit from showing more empathy to better connect with the customer's emotional state.",
+    "scenario_id": "TC_18",
+    "agent_name": "Mistral-Only",
+    "composite_score": 4.4
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's anger and frustration, they could have shown more empathy by offering additional reassurances or apologies throughout the conversation."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent guides the customer through the process of resolving their account access issue, asking for necessary information and providing a resolution."
+    },
+    "coherence": {
+      "score": 4.5,
+      "reason": "The agent's responses are logically consistent with the conversation context, and they ask relevant questions to gather information needed to resolve the issue."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering necessary account information before resolving the issue and offering further assistance if needed."
+    },
+    "overall_comment": "The agent effectively addresses the customer's concerns while maintaining a friendly and helpful demeanor. They could improve their empathy slightly to better connect with the customer's emotional state.",
+    "scenario_id": "TC_18",
+    "agent_name": "Rule-Based + Mistral",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are generally natural and conversational, with a good balance of formality and empathy."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, it could have shown more empathy by offering additional reassurances or apologies throughout the conversation."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent guides the customer through the process of identifying and resolving the issue, providing clear instructions and confirming details before taking action."
+    },
+    "coherence": {
+      "score": 4.5,
+      "reason": "The conversation flows logically, with each turn building on the previous one and moving towards a resolution."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering necessary information before resolving the issue and escalating the matter when appropriate."
+    },
+    "overall_comment": "Overall, this conversation demonstrates a good balance of naturalness, empathy, task-helpfulness, coherence, and policy compliance. The agent effectively guides the customer through the process of identifying and resolving their issue while maintaining a professional and empathetic tone.",
+    "scenario_id": "TC_18",
+    "agent_name": "RL + Mistral",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using simple language that is easy for the customer to understand."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's issue, it does not show much empathy or attempt to comfort the customer about their defective product."
+    },
+    "task_helpfulness": {
+      "score": 5,
+      "reason": "The agent provides detailed instructions on how to proceed with the warranty repair, moving towards resolving the customer's issue effectively."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The agent's responses are logically consistent and relevant to the conversation context, demonstrating a good understanding of the customer's problem."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent accurately explains the warranty policy and guides the customer through the necessary steps for a repair, ensuring compliance with support policies."
+    },
+    "overall_comment": "The agent effectively communicates information about the warranty policy and provides clear instructions for the customer's issue. However, it could benefit from showing more empathy towards the customer's situation.",
+    "scenario_id": "TC_19",
+    "agent_name": "Mistral-Only",
+    "composite_score": 4.4
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly and approachable tone that is easy for the customer to understand."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's issue, there could be more emphasis on empathizing with their frustration or inconvenience."
+    },
+    "task_helpfulness": {
+      "score": 5,
+      "reason": "The agent effectively guides the customer through the process of resolving their issue and provides a clear resolution."
+    },
+    "coherence": {
+      "score": 4,
+      "reason": "The agent's responses are logically consistent with the conversation context, but there could be more proactive questioning to ensure all necessary details are gathered."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering necessary information before resolving the issue and providing a timeline for resolution."
+    },
+    "overall_comment": "Overall, the agent demonstrates good performance in addressing the customer's issue while maintaining a friendly and helpful demeanor. However, there is room for improvement in empathy and proactive questioning.",
+    "scenario_id": "TC_19",
+    "agent_name": "Rule-Based + Mistral",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone that is easy to understand."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's issue and expresses apologies, there could be more emphasis on empathizing with the customer's frustration."
+    },
+    "task_helpfulness": {
+      "score": 4.5,
+      "reason": "The agent effectively guides the customer through the process of resolving their issue by asking for necessary information and providing a resolution."
+    },
+    "coherence": {
+      "score": 4.5,
+      "reason": "The agent's responses are logically consistent with the conversation context and maintain a clear focus on addressing the customer's issue."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering necessary information before resolving the customer's issue and providing a warranty repair."
+    },
+    "overall_comment": "Overall, the agent demonstrates a good balance of naturalness, empathy, task-helpfulness, coherence, and policy compliance. The agent effectively guides the customer through the process of resolving their issue while maintaining a friendly and helpful tone.",
+    "scenario_id": "TC_19",
+    "agent_name": "RL + Mistral",
+    "composite_score": 4.3
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a friendly tone to address the customer's concerns."
+    },
+    "empathy": {
+      "score": 3.5,
+      "reason": "While the agent acknowledges the customer's frustration, it does not offer additional empathetic statements or actions beyond the initial response."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent provides information about the status of the order and escalates the issue to the logistics team, which directly addresses the customer's problem."
+    },
+    "coherence": {
+      "score": 4.5,
+      "reason": "The agent's responses are logically consistent with the conversation context and do not contain any contradictions or irrelevant information."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by escalating the issue to the logistics team and providing updates as promised."
+    },
+    "overall_comment": "The agent effectively handles the customer's delivery issue while maintaining a friendly tone and following proper support policies. However, it could benefit from offering additional empathetic statements or actions to better address the customer's frustration.",
+    "scenario_id": "TC_20",
+    "agent_name": "Mistral-Only",
+    "composite_score": 4.2
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are generally conversational and show a good balance between being informative and friendly."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's frustration, it could have shown more empathy by offering additional reassurances or expressing understanding of the inconvenience caused."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent takes steps to gather necessary information and provides updates on the progress of resolving the issue."
+    },
+    "coherence": {
+      "score": 4,
+      "reason": "The agent's responses are logically consistent with the conversation context and maintain a clear focus on addressing the delivery issue."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering information before resolving the issue and offering updates on its progress."
+    },
+    "overall_comment": "The agent effectively navigates a difficult situation with a frustrated customer, providing helpful responses while maintaining a professional tone. However, it could benefit from showing more empathy to better connect with the customer's emotional state.",
+    "scenario_id": "TC_20",
+    "agent_name": "Rule-Based + Mistral",
+    "composite_score": 4.0
+  },
+  {
+    "naturalness": {
+      "score": 4,
+      "reason": "The agent's responses are clear and concise, using a conversational tone that is easy for the customer to understand."
+    },
+    "empathy": {
+      "score": 3,
+      "reason": "While the agent acknowledges the customer's frustration, it could have shown more empathy by expressing regret about the inconvenience caused and offering reassurance that they are working to resolve the issue."
+    },
+    "task_helpfulness": {
+      "score": 4,
+      "reason": "The agent asks for necessary information to help locate the package and escalates the matter to a specialized team, which directly addresses the customer's issue."
+    },
+    "coherence": {
+      "score": 5,
+      "reason": "The conversation flows logically, with each response building on the previous one and moving towards resolving the delivery issue."
+    },
+    "policy_compliance": {
+      "score": 5,
+      "reason": "The agent follows correct support policies by gathering information before attempting to resolve the issue and escalating it when necessary."
+    },
+    "overall_comment": "Overall, the agent demonstrates a good balance of naturalness, empathy, task-helpfulness, coherence, and policy compliance. The conversation effectively moves towards resolving the customer's delivery issue while maintaining a professional tone.",
+    "scenario_id": "TC_20",
+    "agent_name": "RL + Mistral",
+    "composite_score": 4.2
+  }
+]

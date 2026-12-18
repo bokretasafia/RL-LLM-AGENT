@@ -1,0 +1,129 @@
+DATA GENERATION INSTRUCTIONS
+=============================
+Generate scenario data for a Reinforcement Learning customer support environment.
+Each scenario must support ALL 9 possible agent actions (not just the optimal path).
+The agent will explore freely — the data must be a complete environment that responds
+to any action the agent takes.
+
+OUTPUT FORMAT (STRICT):
+Return a single valid JSON array. Each element is one scenario object.
+
+Each scenario object follows EXACTLY this structure:
+{
+  "scenario_id": "string — unique ID like del_001, bill_003",
+  "issue_type": "string — one of the valid issue types listed below",
+  "initial_state": {
+    "utterances": ["U: <opening customer message>"],
+    "dst": {
+      "intent": "<same as issue_type>",
+      "slots": {}
+    },
+    "turn_count": 1,
+    "sentiment": "<one of: neutral, frustrated, angry, very_angry, satisfied>",
+    "cust_id": "userXXX"
+  },
+  "customer_replies": {
+    "greet":           "<reply if agent greets>",
+    "ask_info":        "<reply if agent asks for info — customer provides their details>",
+    "confirm_details": "<reply if agent confirms details — customer confirms or corrects>",
+    "provide_info":    "<reply if agent provides information — customer reacts>",
+    "tool_query":      "<reply if agent queries a tool — customer asks what was found>",
+    "resolve":         "<reply if agent resolves — success or failure depending on context>",
+    "escalate":        "<reply if agent escalates — customer accepts the transfer>",
+    "apologize":       "<reply if agent apologizes — customer reacts, calmer>",
+    "end_chat":        ""
+  },
+  "sentiment_transitions": {
+    "greet":           "<sentiment after this action>",
+    "ask_info":        "<sentiment after this action>",
+    "confirm_details": "<sentiment after this action>",
+    "provide_info":    "<sentiment after this action>",
+    "tool_query":      "<sentiment after this action>",
+    "resolve":         "<sentiment after this action: satisfied if slots full, angry if not>",
+    "escalate":        "<sentiment after this action — typically neutral or same>",
+    "apologize":       "<one level calmer: very_angry→angry, angry→frustrated, frustrated→neutral>",
+    "end_chat":        "<same as current or frustrated>"
+  },
+  "done_conditions": {
+    "greet":           false,
+    "ask_info":        false,
+    "confirm_details": false,
+    "provide_info":    false,
+    "tool_query":      false,
+    "resolve":         true,
+    "escalate":        true,
+    "apologize":       false,
+    "end_chat":        true
+  },
+  "slots_after_reply": {
+    "greet":           { "<partial slots revealed in greeting reply>" },
+    "ask_info":        { "<all main slots — order_id, dates, amounts, etc.>" },
+    "confirm_details": { "<same as ask_info or corrected version>" },
+    "provide_info":    {},
+    "tool_query":      {},
+    "resolve":         {},
+    "escalate":        {},
+    "apologize":       {},
+    "end_chat":        {}
+  }
+}
+
+VALID ISSUE TYPES AND THEIR REQUIRED SLOTS:
+- delivery_issue       → order_id, delivery_date, address, carrier
+- shipping_damage      → order_id, item_name, damage_description, photo_provided
+- billing_error        → account_id, charge_amount, charge_date, transaction_id
+- fraud_report         → account_id, incident_date, unauthorized_amount, account_secured
+- account_access       → account_email, account_id, verification_method, lockout_reason
+- account_management   → account_id, current_plan, requested_change, effective_date
+- product_defect       → order_id, item_name, defect_description, purchase_date
+- technical_support    → product_name, error_message, platform, steps_to_reproduce, severity
+- refund_request       → order_id, purchase_date, refund_reason, refund_amount
+- product_inquiry      → product_name, specific_feature, use_case
+- response_delay       → ticket_id, original_issue, wait_days
+
+SENTIMENT RULES (follow these exactly):
+- apologize always moves sentiment one level calmer:
+    very_angry → angry, angry → frustrated, frustrated → neutral, neutral → neutral
+- resolve succeeds (sentiment → satisfied) ONLY if required slots are already in state
+- resolve fails (sentiment → angry or very_angry) if slots are empty
+- escalate does NOT change sentiment
+- repeated ask_info after turn 3 worsens sentiment one level
+- provide_info that answers the question improves sentiment one level
+
+CRITICAL DESIGN RULES:
+1. ALL 9 customer_replies must be filled (end_chat is always empty string "")
+2. Each reply must be realistic and distinct per action
+3. For fraud_report: resolve reply must express anger ("This needs fraud team!")
+4. For fraud_report: sentiment at turn 1 must be angry or very_angry
+5. For shipping_damage and product_defect: customer should be at least frustrated at turn 1
+6. For product_inquiry: customer starts neutral, tone is curious/informational
+7. Slots revealed in "ask_info" reply must cover all required slots for that issue type
+8. Use realistic fake data: order IDs like ORD-XXXX, account IDs like ACC-XXXX,
+   transaction IDs like TXN-XXXX, emails like name@domain.com, ticket IDs like TKT-XXXX
+
+HOW MANY TO GENERATE:
+Generate exactly 500 scenarios distributed as follows:
+- delivery_issue:     60 scenarios  (scenario IDs: del_001 to del_060)
+- shipping_damage:    50 scenarios  (ship_001 to ship_050)
+- billing_error:      55 scenarios  (bill_001 to bill_055)
+- fraud_report:       45 scenarios  (fraud_001 to fraud_045)
+- account_access:     55 scenarios  (acc_001 to acc_055)
+- account_management: 45 scenarios  (mgmt_001 to mgmt_045)
+- product_defect:     50 scenarios  (def_001 to def_050)
+- technical_support:  55 scenarios  (tech_001 to tech_055)
+- refund_request:     50 scenarios  (ref_001 to ref_050)
+- product_inquiry:    35 scenarios  (inq_001 to inq_035)
+- response_delay:     50 scenarios  (delay_001 to delay_050)
+
+VARIETY REQUIREMENTS:
+- Vary the opening customer utterance: different wording, urgency, politeness levels
+- Vary the initial sentiment: some start neutral, some start frustrated, some angry
+- Use diverse fake names, order IDs, product names, dates, and amounts
+- The "resolve" reply must differ: sometimes success, sometimes failure
+  (if resolve is applied when slots are empty, the customer is angry;
+   if slots are full, the customer is satisfied)
+- Some scenarios should have a very_angry customer at turn 1 (about 20%)
+- Some should start neutral (about 30%)
+
+Return ONLY valid JSON. No explanation. No markdown. No extra text.
+Start with [ and end with ]
